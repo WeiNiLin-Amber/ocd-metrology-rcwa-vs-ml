@@ -1,4 +1,4 @@
-# OCD Metrology: RCWA vs Machine Learning — Apple-to-Apple Evaluation
+# OCD Metrology: RCWA vs Machine Learning — Head-to-Head Evaluation
 
 Author: Wei-Ni (Amber) Lin, Optical Metrology Scientist
 LinkedIn: https://www.linkedin.com/in/wei-ni-amber-lin-ba3374178/
@@ -62,7 +62,7 @@ TEM RMSE 0.31 Å, max bias 0.46 Å. Blind RMSE 0.17 Å, bias +0.12 Å.
 
 ML bias table: see ml-bias-table.md
 
-## Apple-to-apple comparison
+## Head-to-head comparison
 | Metric | RCWA | ML Ridge alpha=0.01 |
 |---|---:|---:|
 | ax+b slope a | 1.0131 | 1.0032 |
