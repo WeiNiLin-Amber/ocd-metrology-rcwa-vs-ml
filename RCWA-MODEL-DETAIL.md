@@ -1,7 +1,7 @@
 # RCWA Model Detail
 
 ## Model structure
-Air / Layer1 SiO2 (variable, nominal 100 nm, measured layer) / Layer2 SiN (50 nm fixed) / Layer3 Si substrate (semi-infinite)
+Air / Layer2 SiO2 (variable, nominal 100 nm, measured layer) / Layer1 SiN (50 nm fixed) / Si substrate (Layer1 = lowest film) (semi-infinite)
 
 ## Optical constants
 Public approximate dispersion, 250-800 nm:
@@ -14,12 +14,12 @@ At 400 nm: SiO2 n=1.485 k=0, SiN n=2.070 k=0, Si n=4.55 k=0.348.
 Planar stack: RCWA reduces to transfer-matrix / Fresnel recursion.
 - Incident angle: normal for reflectance, 70° for Mueller
 - Wavelength: 250-800 nm, 220 points
-- Library grid: Layer1 thickness 75-125 nm, 0.1 nm step, spectrum matching by MSE
+- Library grid: Layer2 thickness 75-125 nm, 0.1 nm step, spectrum matching by MSE
 - Mueller: Jones diag(rp,rs) to normalized Mueller, channels m12/m33/m34
 
 ## Fitting parameters
-- Float: Layer1 SiO2 thickness only
-- Fixed: Layer2 SiN 50 nm, all n,k, incident angle
+- Float: Layer2 SiO2 thickness only
+- Fixed: Layer1 SiN 50 nm, all n,k, incident angle
 - Calibration: reported = a × raw + b from 9 TEM, a=1.0131, b=-1.033 nm
 
 ## Evaluation

@@ -1,7 +1,7 @@
 # Experiment Conditions
 
 ## Stack
-Air / Layer1 SiO2 (variable, nominal 100 nm, measured layer) / Layer2 SiN (50 nm fixed) / Layer3 Si substrate
+Air / Layer2 SiO2 (variable, nominal 100 nm, measured layer) / Layer1 SiN (50 nm fixed) / Si substrate (Layer1 = lowest film)
 Public approximate n,k dispersion, simulated data only, no confidential information.
 
 ## DOE conditions
@@ -20,7 +20,7 @@ Public approximate n,k dispersion, simulated data only, no confidential informat
 - Raw Mueller matrix in mueller_raw.csv, 3 DOE wafers only (85/100/115 nm)
 
 ## Models
-- RCWA / physics model: library matching 75-125 nm grid, 0.1 nm step, float Layer1 only
+- RCWA / physics model: library matching 75-125 nm grid, 0.1 nm step, float Layer2 only
 - ML model: Mueller m12/m33/m34 features, PCA 12, Ridge vs Lasso alpha by leave-one-out CV
 - Selected: Ridge, alpha = 0.01, for robustness over minimum alpha
 - Error unit: Ångström (Å), 1 nm = 10 Å
