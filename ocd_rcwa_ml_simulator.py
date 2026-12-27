@@ -24,8 +24,8 @@ Running it regenerates ALL figures/tables/raw data of the GitHub project
                    ml_doe_chisquare_by_site.png, ml_blind_wafer_maps.png,
                    ml_blind_radius.png, ml_chisquare_by_site.png,
                    ml_blind_layer2_by_wafer.png
-  bias-table.md, ml-bias-table.md, reflectance_raw.csv, mueller_raw.csv
-  (raw CSVs contain the 3 DOE wafers only), plus printed metrics in Angstrom.
+  bias-table.md, ml-bias-table.md, spectrum_raw.csv
+  (raw CSV contains the 3 DOE wafers only), plus printed metrics in Angstrom.
 
 HOW TO CONFIGURE (edit CONFIG below, or use CLI flags)
 ------------------------------------------------------
@@ -725,22 +725,16 @@ def write_tables(cfg, sim, doe, tem_rows, m, out: Path):
                   f"max abs bias {m['ml_max_tem_bias_angstrom']:.2f} Å."]
     (out/"ml-bias-table.md").write_text("\n".join(lines) + "\n")
 
-    with open(out/"reflectance_raw.csv", "w", newline="") as f:
+    with open(out/"spectrum_raw.csv", "w", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["wavelength_nm", "thickness_nm", "wafer", "reflectance"])
-        for name, nom in cfg.doe_wafers.items():
-            R = sim.reflectance(nom)
-            for k in range(len(sim.wl)):
-                w.writerow([round(float(sim.wl[k]), 2), nom, name,
-                            round(float(R[k]), 6)])
-    with open(out/"mueller_raw.csv", "w", newline="") as f:
-        w = csv.writer(f)
-        w.writerow(["wavelength_nm", "thickness_nm"]
+        w.writerow(["wavelength_nm", "thickness_nm", "wafer", "reflectance"]
                    + [f"m{i}{j}" for i in range(1, 5) for j in range(1, 5)])
         for name, nom in cfg.doe_wafers.items():
+            R = sim.reflectance(nom)
             M = sim.mueller(nom)
             for k in range(len(sim.wl)):
-                w.writerow([round(float(sim.wl[k]), 2), nom]
+                w.writerow([round(float(sim.wl[k]), 2), nom, name,
+                            round(float(R[k]), 6)]
                            + [round(float(x), 6) for x in M[k].ravel()])
 
 

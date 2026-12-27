@@ -18,7 +18,7 @@ same DOE, same TEM reference, same blind test, same evaluation format.
 - Each wafer 30 sites, radius 0-147 mm, center thick edge thin (+2% to -2%)
 - TEM reference: center/middle/edge per wafer, 9 points total, believed true thickness
 - Wavelength 250-800 nm, 220 points
-- Reflectance normal incidence; Mueller incident 70°, channels m12/m33/m34, raw CSV included (mueller_raw.csv, reflectance_raw.csv, 3 DOE wafers only)
+- Reflectance normal incidence; Mueller incident 70°, channels m12/m33/m34, raw spectrum_raw.csv included (reflectance + Mueller m11-m44, 3 DOE wafers only)
 - Calibration: reported = a × raw + b fit to 9 TEM, for metrology reporting
 - Blind test: 10 wafers around BSL, manufacturing variation, different noise
 - Error unit: Ångström
@@ -76,7 +76,7 @@ ML bias table: see ml-bias-table.md
 | Chi-square | mean 0.99 | <<1 |
 
 ## Reproducibility
-Run `python3 ocd_rcwa_ml_simulator.py --output-dir output` to regenerate all figures, bias tables and raw CSVs as a set. Stack, wavelength (default 250-800 nm), n,k coefficients and ML alpha (default Ridge 0.01) are configurable in CONFIG / CLI. See code docstring.
+Run `python3 ocd_rcwa_ml_simulator.py --output-dir output` to regenerate all figures, bias tables and spectrum_raw.csv as a set. Stack, wavelength (default 250-800 nm), n,k coefficients and ML alpha (default Ridge 0.01) are configurable in CONFIG / CLI. See code docstring.
 
 ## Interpretation
 ML wins in simulation because training and blind data share identical physics and n,k.
