@@ -1,31 +1,26 @@
-# Experiment Conditions — Project 1
+# Experiment Conditions
 
 ## Stack
-Air / SiO2 (variable) / SiN (50 nm fixed) / Si substrate
+Air / Layer1 SiO2 (variable, nominal 100 nm, measured layer) / Layer2 SiN (50 nm fixed) / Layer3 Si substrate
 Public approximate n,k dispersion, simulated data only, no confidential information.
 
 ## DOE conditions
-- SiO2 nominal thickness: 100 nm
-- DOE range: ±15% = 85–115 nm
-- DOE levels: 31 levels, 1 nm step
-- SiN thickness: 50 nm fixed
-- Blind test: 40 unseen thicknesses uniformly in 85–115 nm, Gaussian noise sigma 0, 0.002, 0.005, 0.010
-- Extrapolation test: 75, 80, 120, 125 nm (outside DOE)
+- DOE: 3 wafers only, THK- 85 nm, BSL 100 nm, THK+ 115 nm (±15%)
+- Each wafer: 30 sites, radius 0-147 mm
+- Radial profile: center thick, edge thin (+2% center to -2% edge)
+- TEM reference: center/middle/edge per wafer, 9 points total, believed true thickness
+- Calibration: reported = a × raw + b fit to 9 TEM, for metrology reporting
+- Blind test: 10 wafers around BSL level, manufacturing variation, different noise
 
 ## Optical conditions
-- Wavelength range: 250–800 nm, 220 points
-- Reflectance channel: normal incidence transfer-matrix (planar RCWA limit)
-- Mueller matrix channel: incident angle 70 degrees (ellipsometry geometry)
-- Mueller normalization: normalized by m11, so m11 = 1
+- Wavelength range: 250-800 nm, 220 points
+- Reflectance channel: normal incidence, raw spectrum in reflectance_raw.csv
+- Mueller matrix channel: incident angle 70°, normalized by m11
 - Reported channels: m12, m33, m34; primary chart channel m34
+- Raw Mueller matrix in mueller_raw.csv, 3 DOE wafers only (85/100/115 nm)
 
 ## Models
-- RCWA / physics model: library matching over 80–120 nm grid, 0.1 nm step
-- ML model: Ridge vs Lasso, alpha selected by leave-one-out cross-validation, PCA 12 components
-- Selected: Lasso, alpha = 0.001
+- RCWA / physics model: library matching 75-125 nm grid, 0.1 nm step, float Layer1 only
+- ML model: Mueller m12/m33/m34 features, PCA 12, Ridge vs Lasso alpha by leave-one-out CV
+- Selected: Ridge, alpha = 0.01, for robustness over minimum alpha
 - Error unit: Ångström (Å), 1 nm = 10 Å
-
-## Raw Mueller results
-Raw normalized Mueller matrix spectra saved in `mueller_raw.csv`
-Columns: wavelength_nm, thickness_nm, m11,m12,m13,m14,m21,m22,m23,m24,m31,m32,m33,m34,m41,m42,m43,m44
-For DOE thicknesses 85, 92.5, 100, 107.5, 115 nm.
