@@ -18,7 +18,7 @@ same DOE, same TEM reference, same blind test, same evaluation format.
 - Each wafer 30 sites, radius 0-147 mm, center thick edge thin (+2% to -2%)
 - TEM reference: center/middle/edge per wafer, 9 points total, believed true thickness
 - Wavelength 250-800 nm, 220 points
-- Reflectance normal incidence; Mueller incident 70°, channels m12/m33/m34, raw CSV included
+- Reflectance normal incidence; Mueller incident 70°, channels m12/m33/m34, raw CSV included (mueller_raw.csv, reflectance_raw.csv, 3 DOE wafers only)
 - Calibration: reported = a × raw + b fit to 9 TEM, for metrology reporting
 - Blind test: 10 wafers around BSL, manufacturing variation, different noise
 - Error unit: Ångström
